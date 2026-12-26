@@ -1,0 +1,156 @@
+/* base.css: colours, fonts, buttons and pop-ups used everywhere */
+
+:root {
+  --wine: #1c0a12;
+  --wine-soft: #2c1220;
+  --plum: #4a1f45;
+  --rose: #d39aa3;
+  --paper: #f4e3dc;
+  --paper-deep: #e8cfc8;
+  --ink: #2b0f1c;
+  --berry: #9b1f45;
+  --gold: #e8b45a;
+  --lilac: #b9a0d6;
+
+  --script: "Pinyon Script", cursive;
+  --body: "EB Garamond", Georgia, serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; scrollbar-color: var(--rose) transparent; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--wine);
+  color: var(--paper);
+  font: 1.2rem/1.5 var(--body);
+}
+
+h1, h2 { font-family: var(--script); font-weight: 400; line-height: 1.1; margin: 0; }
+h2 { font-size: 2.6rem; }
+h3 { font-size: 1.3rem; margin: 0 0 .25rem; }
+h4 { font-size: 1.2rem; margin: 0; }
+p { margin: 0 0 .75rem; }
+svg { display: block; width: 100%; height: auto; }
+code, pre, textarea { font-family: var(--mono); font-size: 1rem; }
+.small { font-size: 1.05rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---- buttons ---- */
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.button {
+  min-height: 44px;
+  padding: .5rem 1.4rem;
+  background: var(--berry);
+  color: #fff5f0;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 3px var(--berry), inset 0 0 0 4px #ffffff40;
+}
+.button:hover { background: #b32a54; }
+.button:disabled { opacity: .7; cursor: wait; }
+.button-quiet { background: var(--plum); box-shadow: inset 0 0 0 3px var(--plum), inset 0 0 0 4px #ffffff40; }
+.button-quiet:hover { background: #5f2b59; }
+.button-danger { background: var(--ink); box-shadow: none; }
+.button-small { padding: .25rem 1rem; }
+
+.link {
+  white-space: nowrap;
+  min-height: 44px;
+  padding: .25rem .5rem;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---- top bar ---- */
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem clamp(.75rem, 3vw, 2rem);
+}
+.topbar h1 { font-size: clamp(2rem, 5vw, 3rem); text-align: center; }
+.topbar > .link { justify-self: start; }
+.topbar-tools { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; }
+
+/* ---- pop-ups ---- */
+
+.dialog {
+  width: min(94vw, 36rem);
+  max-height: 94dvh;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rose);
+  outline: 1px solid var(--rose);
+  outline-offset: -9px;
+  border-radius: 6px;
+}
+.dialog::backdrop { background: #0d0408d9; }
+.dialog :focus-visible { outline-color: var(--berry); }
+.close { position: absolute; top: .75rem; right: 1rem; }
+
+.signature { font-family: var(--script); font-size: 2.4rem; }
+blockquote {
+  margin: .5rem 0 1rem;
+  padding: .5rem 1rem;
+  font-style: italic;
+  background: var(--paper-deep);
+  border-radius: 6px;
+}
+
+.code {
+  margin: .25rem 0 .75rem;
+  padding: .75rem 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  background: var(--wine-soft);
+  color: var(--paper);
+  border-radius: 6px;
+}
+.dialog p code, .dialog li code { background: var(--paper-deep); padding: .05em .3em; border-radius: 4px; }
+
+/* ---- case book ---- */
+
+.casebook { width: min(94vw, 44rem); height: 85dvh; }
+[role=tablist] { display: flex; gap: .25rem; margin: 1rem 0; border-bottom: 1px solid var(--rose); }
+[role=tab] {
+  min-height: 44px;
+  padding: .25rem 1.1rem;
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+[role=tab][aria-selected=true] { background: var(--berry); color: #fff5f0; }
+.clues { list-style: none; margin: 0; padding: 0; }
+.clues li, .suspect, .lesson { padding: .9rem 0; border-bottom: 1px dashed var(--rose); }
+
+.suspect { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+
+/* A gentle candle flicker: slow, small, and turned off on request. */
+.flame { transform-origin: 50% 90%; animation: flicker 4s ease-in-out infinite; }
+@keyframes flicker {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(.96, 1.05) rotate(1deg); }
+  70% { transform: scale(1.03, .97) rotate(-1deg); }
+}
+
+@media (max-width: 640px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .topbar h1 { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,37 @@
+/* title.css: the porcelain doll in candlelight */
+
+.screen-title {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 27% 55%, #a8623f80 0, #6b254580 26%, transparent 58%),
+    repeating-linear-gradient(90deg, #ffffff06 0 34px, transparent 34px 68px),
+    var(--wine);
+}
+.title-doll { align-self: end; justify-self: center; width: min(46vw, 68dvh); }
+.title-candle { position: absolute; bottom: 0; width: clamp(46px, 6vw, 84px); filter: drop-shadow(0 -20px 34px #e8b45a90); }
+.title-candle-left { left: 3%; }
+.title-candle-right { left: 46%; }
+
+.title-text { padding: 2rem clamp(1rem, 5vw, 5rem) 2rem 3rem; }
+.title-text h1 { font-size: clamp(4.5rem, 9.5vw, 9rem); line-height: .9; margin-bottom: 1.5rem; }
+.title-lead { max-width: 28ch; font-size: 1.5rem; line-height: 1.35; }
+.title-progress { color: var(--gold); }
+.title-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .5rem; }
+
+@media (max-width: 760px) {
+  .screen-title { grid-template-columns: 1fr; align-content: end; justify-items: center; text-align: center;
+    background: radial-gradient(circle at 50% 32%, #a8623f80 0, #6b254580 32%, transparent 62%), var(--wine); }
+  .title-doll { width: min(74vw, 44dvh); }
+  .title-candle { bottom: auto; top: 34dvh; width: 40px; }
+  .title-candle-right { left: auto; right: 3%; }
+  /* The text sits on its own panel so the dress never runs behind it. */
+  .title-text { position: relative; width: 100%; padding: 1.25rem 1rem 1.5rem; background: var(--wine); border-top: 1px solid var(--rose); }
+  .title-text h1 { font-size: clamp(3.6rem, 18vw, 5rem); margin-bottom: .75rem; }
+  .title-lead { font-size: 1.25rem; margin-inline: auto; }
+  .title-buttons { justify-content: center; margin-top: 1rem; }
+}

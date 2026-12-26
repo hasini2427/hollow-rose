@@ -1,0 +1,71 @@
+/* room.css: a dark room lit by the player's candle */
+
+.room-intro, .room-status { text-align: center; padding: 0 1rem; margin: .25rem auto .75rem; }
+.room-status { margin-top: .75rem; }
+
+.scene {
+  --light-x: 50%;
+  --light-y: 50%;
+  position: relative;
+  width: min(96vw, 125dvh, 72rem);
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  overflow: hidden;
+  cursor: none;
+  touch-action: none;   /* a finger moves the candle instead of the page */
+  background: repeating-linear-gradient(90deg, #ffffff12 0 3px, transparent 3px 52px), #8a4a68;
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+}
+/* Each room has its own wallpaper colour. */
+.scene-library { background-color: #6d3347; }
+.scene-mirror { background-color: #66518a; }
+.scene-music { background-color: #58457a; }
+.scene-dressing { background-color: #96566f; }
+.scene-attic { background-color: #5d3b45; }
+
+.scene-floor {
+  position: absolute; inset: 66% 0 0;
+  background: repeating-linear-gradient(90deg, #2f1316 0 3px, transparent 3px 110px), #522628;
+  border-top: 10px solid #e0bfb6;
+}
+
+.thing { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: translate(-50%, -50%); }
+.thing-button { padding: 0; background: none; border: 0; border-radius: 10px; cursor: none; }
+.thing-button:focus-visible .art { filter: drop-shadow(0 0 9px var(--gold)); }
+.is-done .art { filter: saturate(.7) brightness(.85); }
+.thing-name {
+  position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px);
+  padding: 0 .7rem;
+  white-space: nowrap;
+  background: var(--paper); color: var(--ink);
+  border-radius: 999px;
+  opacity: 0;
+}
+.thing-button:focus-visible .thing-name { opacity: 1; }
+
+/* Only for a real mouse. Phones can waste the first tap on a hover effect. */
+@media (hover: hover) {
+  .thing-button:hover .art { filter: drop-shadow(0 0 9px var(--gold)); }
+  .thing-button:hover .thing-name { opacity: 1; }
+}
+
+/* The darkness is one big gradient with a hole of light in it. */
+.darkness {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle clamp(150px, 24vw, 270px) at var(--light-x) var(--light-y),
+    #e8b45a26 0, #1c0a1240 35%, #12060cd9 75%, #0d0408f5 100%);
+}
+.hand-candle {
+  position: absolute; left: var(--light-x); top: var(--light-y);
+  width: 30px;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .scene { aspect-ratio: auto; height: min(62dvh, 560px); width: 94vw; }
+  .scene-floor { top: 68%; }
+  .thing { left: var(--px); top: var(--py); width: var(--pw); }
+}
