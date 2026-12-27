@@ -79,7 +79,10 @@ export function createEditor(container, { value, language, label, onChange }) {
 
   return {
     getCode: () => text.value,
-    focus: () => text.focus(),
+    focus() {
+      text.focus({ preventScroll: true });
+      text.selectionStart = text.selectionEnd = text.value.length;
+    },
     markLine(number) {
       badLine = number;
       drawLines();

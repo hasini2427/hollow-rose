@@ -10,6 +10,8 @@ import { openDialog } from "../parts/dialog.js";
 import { restart, save, state } from "../state.js";
 import { showScreen } from "./router.js";
 
+const scareLabel = () => (state.scares ? "Jump scares: on" : "Jump scares: off");
+
 export function titleScreen(app) {
   let progress = "";
   if (state.finished) progress = '<p class="title-progress">Case closed. She is still watching.</p>';
@@ -27,6 +29,8 @@ export function titleScreen(app) {
         <button class="button" data-sound="on">${state.started ? "Continue" : "Enter"} with music</button>
         <button class="button button-quiet" data-sound="off">${state.started ? "Continue" : "Enter"} in silence</button>
       </div>
+      <p class="small title-warning">This game has jump scares and sudden loud sounds.
+        <button class="link" id="scares" aria-pressed="${state.scares}">${scareLabel()}</button></p>
       ${state.started ? '<button class="link" id="restart">Start the story again</button>' : ""}
     </div>`;
 
@@ -38,6 +42,13 @@ export function titleScreen(app) {
       if (state.started) showScreen("map");
       else showLetter();
     });
+  });
+
+  app.querySelector("#scares").addEventListener("click", (event) => {
+    state.scares = !state.scares;
+    save();
+    event.target.textContent = scareLabel();
+    event.target.setAttribute("aria-pressed", state.scares);
   });
 
   app.querySelector("#restart")?.addEventListener("click", () => askRestart());

@@ -4,6 +4,8 @@
 .diary[open] { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
 .diary-page { min-width: 0; padding-top: 1.75rem; }
 .diary-page h2 { margin-bottom: .75rem; }
+.task { margin-bottom: 1rem; padding: .75rem 1rem; background: #fff6ef; border: 1px solid var(--rose); border-radius: 6px; }
+.task p { margin: 0; }
 .hints ol { margin: 0; padding-left: 1.3rem; }
 .hints li { margin-bottom: .5rem; }
 .hints .link { padding-left: 0; }
@@ -28,7 +30,7 @@
   transition: width 1.6s ease, top 1.6s ease, filter 1.6s ease;
 }
 .corridor[data-steps="1"] .corridor-doll { width: 74px; top: 12px; filter: brightness(.75); }
-.corridor[data-steps="2"] .corridor-doll { width: 160px; top: 0; filter: brightness(.9); }
+.corridor[data-steps="2"] .corridor-doll { width: 170px; top: 0; filter: brightness(.9); }
 .corridor[data-steps="3"] .corridor-doll { width: 320px; top: -80px; filter: none; }
 .flames { position: absolute; left: 1rem; top: 1rem; display: flex; gap: .35rem; }
 .flames svg { width: 24px; }

@@ -3,8 +3,9 @@
 
 import { dollSVG } from "../art/doll.js";
 import { art } from "../art/objects.js";
-import { playSolved, setDanger } from "../audio.js";
+import { playHeartbeat, playSolved, setDanger } from "../audio.js";
 import { PUZZLES } from "../data/puzzles.js";
+import { jumpScare } from "../parts/scare.js";
 import { createEditor } from "../parts/editor.js";
 import { escapeHTML, openDialog } from "../parts/dialog.js";
 import { createPreview, showInPreview } from "../runners/html.js";
@@ -14,28 +15,31 @@ import { askRiddle } from "./riddle.js";
 
 const MAX_FLAMES = 3;
 
+// onClose is told whether a new clue was found.
 export function openPuzzle(id, onClose) {
   const puzzle = PUZZLES[id];
   const languageName = LANGUAGE_NAMES[puzzle.language];
+  let foundClue = false;
 
   const dialog = openDialog({
     label: puzzle.title,
     className: "diary",
     onClose() {
       setDanger(0);
-      onClose();
+      onClose(foundClue);
     },
     html: `
       <button class="link close" data-close>Close diary</button>
       <div class="diary-page">
         <p class="small">${languageName}: ${puzzle.topic}</p>
         <h2>${puzzle.title}</h2>
+        <div class="task"><h3>The lock asks</h3><p>${puzzle.task}</p></div>
+        <h3>What you need to know</h3>
         ${puzzle.lesson.map((text) => `<p>${text}</p>`).join("")}
+        <p class="small">For example:</p>
         <pre class="code">${escapeHTML(puzzle.example)}</pre>
         <p class="small">Result: <code>${escapeHTML(puzzle.exampleOutput)}</code></p>
         ${puzzle.exampleNote ? `<p class="small">${puzzle.exampleNote}</p>` : ""}
-        <h3>The lock asks</h3>
-        <p>${puzzle.task}</p>
         <div class="hints"></div>
       </div>
       <div class="diary-page">
@@ -168,6 +172,7 @@ export function openPuzzle(id, onClose) {
       markSolved(id);
       drawFlames();
       if (firstTime) playSolved();
+      foundClue = foundClue || firstTime;
       showClue();
       return;
     }
@@ -176,8 +181,9 @@ export function openPuzzle(id, onClose) {
       return;
     }
     loseFlame();
+    playHeartbeat();
     say("bad", "A flame goes out. She is closer.", problem, outputBox(result.output));
-    if (flamesLeft(id) <= 0) candleOut();
+    if (flamesLeft(id) <= 0) jumpScare().then(candleOut);
   }
 
   // ---- hints ----
@@ -209,4 +215,5 @@ export function openPuzzle(id, onClose) {
   drawHints();
   if (isSolved(id)) showClue();
   else if (flamesLeft(id) <= 0) candleOut();
+  else if (matchMedia("(hover: hover)").matches) editor.focus();   // on a phone this would open the keyboard
 }

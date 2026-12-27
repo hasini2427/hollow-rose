@@ -6,8 +6,10 @@ import { PUZZLES } from "../data/puzzles.js";
 import { ROOMS } from "../data/rooms.js";
 import { STATEMENTS, SUSPECTS } from "../data/story.js";
 import { openDialog } from "../parts/dialog.js";
+import { startStalker } from "../parts/stalker.js";
 import { preparePython } from "../runners/python.js";
 import { isSolved, save, state } from "../state.js";
+import { showInterlude } from "./interlude.js";
 import { openPuzzle } from "./puzzle.js";
 import { showScreen } from "./router.js";
 import { addTopBar } from "./topbar.js";
@@ -27,23 +29,28 @@ export function roomScreen(app, { roomId, focusId }) {
     <p class="room-intro">${room.intro}</p>
     <div class="scene scene-${roomId}">
       <div class="scene-floor"></div>
-      ${room.decorations.map((item) => `<div class="thing" style="${place(item)}">${art(item.art)}</div>`).join("")}
+      ${room.decorations.map((item) => `<div class="thing thing-${item.art}" style="${place(item)}">${art(item.art)}</div>`).join("")}
       ${room.objects.map((item) => `
         <button class="thing thing-button ${isDone(item) ? "is-done" : ""}" style="${place(item)}" data-id="${item.id}">
           ${art(isDone(item) && item.doneArt ? item.doneArt : item.art)}
           <span class="thing-name">${item.name}${isDone(item) ? " (opened)" : ""}</span>
         </button>`).join("")}
       <div class="darkness"></div>
+      ${room.objects.filter((item) => !isDone(item)).map((item) => `<span class="glint" style="${place(item)}"></span>`).join("")}
       <div class="hand-candle">${art("candle")}</div>
     </div>
     <p class="room-status" role="status">${
       found === room.objects.length
         ? "You have found everything here. Go back to the map."
-        : `Move your candle to search. ${found} of ${room.objects.length} secrets found.`
-    }</p>`;
+        : "Move your candle to the glowing lights, then open what you find."
+    }</p>
+    <ul class="to-find" aria-label="Things to find in this room">
+      ${room.objects.map((item) => `<li class="${isDone(item) ? "is-found" : ""}">${item.name}${isDone(item) ? ": found" : ""}</li>`).join("")}
+    </ul>`;
 
   addTopBar(app, { title: room.name, backTo: "map", backLabel: "Map" });
   setUpCandle(app.querySelector(".scene"));
+  startStalker(app.querySelector(".scene"), roomId);
 
   // Start loading Python now, so it is ready by the time a lock is found.
   if (room.objects.some((object) => PUZZLES[object.id]?.language === "python")) {
@@ -54,7 +61,12 @@ export function roomScreen(app, { roomId, focusId }) {
     button.addEventListener("click", () => {
       const object = room.objects.find((item) => item.id === button.dataset.id);
       const redraw = () => showScreen("room", { roomId, focusId: object.id });
-      if (object.kind === "puzzle") openPuzzle(object.id, redraw);
+      if (object.kind === "puzzle") {
+        openPuzzle(object.id, (foundClue) => {
+          redraw();
+          if (foundClue) showInterlude(roomId);
+        });
+      }
       else openStatement(object.id, redraw);
     });
   });

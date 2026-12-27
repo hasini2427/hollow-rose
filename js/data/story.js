@@ -51,6 +51,24 @@ export const STATEMENTS = {
   },
 };
 
+// ---- what happens after each clue ----
+// One for each clue, in the order they are found. "scare" adds a jump scare.
+
+export const BEATS = [
+  { text: "The lock clicks open. Somewhere above you, another one clicks shut." },
+  { text: "She was standing behind you. She has been there since you picked up the pen.", scare: true },
+  { text: "Small footsteps cross the ceiling. They stop right above your head." },
+  { text: "Your candle leans to one side, as if someone had breathed on it." },
+  { text: "You heard her say one word. “Closer.”", scare: true },
+  { text: "Halfway. Every door behind you has been closed. You left them open." },
+  { text: "There is a new line in your notebook, and it is not your handwriting. “I am not the one to be afraid of.”" },
+  { text: "Someone upstairs is humming. It is the tune from the music box." },
+  { text: "She was not blocking your way. She was pointing.", scare: true },
+  { text: "A lilac thread is tied around your wrist. You did not tie it." },
+  { text: "One lock left. The whole house has stopped creaking. It is listening." },
+  { text: "That was the last lock. Downstairs, four chairs scrape across the floor." },
+];
+
 // ---- the accusation ----
 
 export const CULPRIT = "clementine";

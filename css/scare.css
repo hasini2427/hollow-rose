@@ -1,0 +1,45 @@
+/* scare.css: her other face, the jump scare and the screen between clues */
+
+/* Her scary face is part of the drawing, but hidden until it is needed. */
+.doll-scary { display: none; }
+.scare .doll-scary,
+.is-angry .doll-scary,
+.corridor[data-steps="2"] .doll-scary,
+.corridor[data-steps="3"] .doll-scary { display: inline; }
+
+.scare {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none;
+  padding: 0; border: 0; outline: 0; overflow: hidden;
+  background: #050103;
+}
+.scare[open] { display: flex; align-items: center; justify-content: center; }
+.scare .doll { flex: none; }
+.scare::backdrop { background: #050103; }
+.scare .doll { width: min(125dvh, 165vw); overflow: visible; visibility: hidden; filter: contrast(1.2) saturate(.55); }
+/* The edges of the picture stay in the dark. */
+.scare::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, transparent 28%, #050103d9 78%); }
+
+/* She rushes forward once and shakes. The screen never flashes. */
+.scare.is-here .doll { visibility: visible; animation: lunge .2s ease-in, shake .16s linear .2s 5; }
+@keyframes lunge { from { transform: scale(.12); } to { transform: scale(1.06); } }
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) scale(1.06); }
+  25% { transform: translate(-1.6%, 1%) scale(1.08) rotate(-1.5deg); }
+  75% { transform: translate(1.6%, -1%) scale(1.08) rotate(1.5deg); }
+}
+
+/* ---- between clues ---- */
+
+.interlude {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none;
+  padding: 1.5rem;
+  border: 0; outline: 0; border-radius: 0;
+  background: radial-gradient(circle at 50% 45%, #2c1220, #0d0408 70%);
+  color: var(--paper);
+}
+.interlude[open] { display: grid; place-content: center; justify-items: center; text-align: center; }
+.interlude p { max-width: 30ch; font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.3; text-wrap: balance; margin-bottom: 1.25rem; animation: appear 1.2s ease both; }
+.interlude p + p { font-size: clamp(1.2rem, 3vw, 1.5rem); color: var(--rose); animation-delay: .7s; }
+.interlude .row { justify-content: center; margin-top: .5rem; }
+.interlude :focus-visible { outline-color: var(--gold); }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }

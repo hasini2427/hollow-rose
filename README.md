@@ -14,6 +14,8 @@ On 13 October 1987, Odette Vale vanished from an old mansion called Hollow Rose.
 - **Real code, really run.** Answers are tested by what the code does, so any correct solution works.
 - **Beginner-friendly errors.** Every message gives the line number and a plain explanation. Errors never cost a life.
 - **Candle and doll.** You have three flames per puzzle. Each wrong answer costs one, and the doll comes closer. When the candle goes out, she asks a riddle.
+- **She moves when you aren't looking.** The doll creeps closer whenever your candle is not on her. There are jump scares, which can be turned off on the title screen. The screen never flashes.
+- **Always a next step.** Clues glow in the dark, and after each one something happens in the house and the doll shows you where to go.
 - **Case Book.** It keeps your clues, the suspects' statements and the lessons to revise.
 - **An ending you have to prove.** Name a suspect and choose the clue that proves it.
 - **Original SVG art and generated music.** The music box is made with the Web Audio API and drifts out of tune as the doll gets closer.
@@ -68,11 +70,12 @@ index.html
 css/              one file per screen, plus base.css for shared styles
 js/
   main.js         connects the screens and starts the game
+  progress.js     which rooms are open, and where to go next
   state.js        progress, saved in localStorage
   audio.js        the music box
   data/           story, rooms, puzzles and riddles
-  screens/        title, map, room, puzzle, riddle, Case Book, accusation, ending
-  parts/          code editor and pop-ups
+  screens/        title, map, room, puzzle, riddle, interlude, Case Book, accusation, ending
+  parts/          code editor, pop-ups, jump scare and the moving doll
   runners/        runs and checks the player's code, and explains errors
   art/            SVG drawings
 docs/screenshots/

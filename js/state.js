@@ -7,6 +7,8 @@ function newGame() {
   return {
     started: false,     // has the player read the letter?
     sound: false,
+    scares: true,       // jump scares can be turned off on the title screen
+    scared: [],         // rooms where she has already jumped out
     finished: false,    // has the player seen the ending?
     solved: [],         // ids of solved puzzles, e.g. ["toybox"]
     statements: [],     // ids of suspect statements that were found
@@ -37,8 +39,8 @@ export function save() {
 }
 
 export function restart() {
-  const sound = state.sound;
-  Object.assign(state, newGame(), { sound });
+  const { sound, scares } = state;
+  Object.assign(state, newGame(), { sound, scares });
   save();
 }
 

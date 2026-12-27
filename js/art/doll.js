@@ -6,8 +6,31 @@ let dollCount = 0;
 const PEARLS = [[176, 372], [183, 378], [191, 382], [200, 383], [209, 382], [217, 378], [224, 372]];
 
 // Returns the doll as SVG text.
-// view: "bust" (title screen), "face" (close-up) or "full" (standing).
-const VIEWS = { bust: "0 0 400 560", face: "60 128 280 230", full: "0 0 400 800" };
+// view: "bust" (title screen), "face" (close-up), "full" (standing) or "scare".
+const VIEWS = { bust: "0 0 400 560", face: "60 128 280 230", full: "0 0 400 800", scare: "60 100 280 270" };
+
+// Her other face: empty eyes, an open mouth and broken porcelain.
+// It stays hidden until CSS shows it (see .doll-scary in scare.css).
+const scaryFace = (id) => `
+  <g class="doll-scary">
+    <defs>
+      <radialGradient id="${id}-dead" cx="50%" cy="36%" r="62%"><stop offset="0" stop-color="#d8cbca"/><stop offset=".5" stop-color="#8f7a80"/><stop offset="1" stop-color="#2b1722"/></radialGradient>
+      <radialGradient id="${id}-hole"><stop offset="0" stop-color="#000"/><stop offset=".68" stop-color="#050103"/><stop offset="1" stop-color="#3a1f2c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M200 92 C262 92 304 138 300 208 C300 280 252 362 200 366 C148 362 100 280 100 208 C96 138 138 92 200 92Z" fill="url(#${id}-dead)"/>
+    <!-- hollow cheeks -->
+    <path d="M108 244 Q122 262 150 276 Q160 320 182 356 Q122 330 108 244Z M292 244 Q278 262 250 276 Q240 320 218 356 Q278 330 292 244Z" fill="#1c0a12" opacity=".5"/>
+    <!-- eyes: deep holes, each with one tiny light far inside -->
+    <ellipse cx="150" cy="212" rx="50" ry="46" fill="url(#${id}-hole)"/><ellipse cx="250" cy="212" rx="50" ry="46" fill="url(#${id}-hole)"/>
+    <circle cx="153" cy="214" r="2.8" fill="#fff"/><circle cx="247" cy="214" r="2.8" fill="#fff"/>
+    <path d="M138 250 Q134 276 139 300 M150 254 Q149 270 151 284 M262 250 Q266 280 261 308 M249 254 Q250 268 248 278" fill="none" stroke="#050103" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>
+    <path d="M194 250 l-4 14 M206 250 l4 14" stroke="#1c0a12" stroke-width="3" stroke-linecap="round"/>
+    <!-- the mouth has dropped open -->
+    <path d="M160 272 Q200 256 240 272 Q240 348 200 354 Q160 348 160 272Z" fill="#050103" stroke="#3a0f1e" stroke-width="3"/>
+    <path d="M172 272 l4.0 13 l4.0 -13Z M181 272 l4.5 9 l4.5 -9Z M191 272 l4.0 17 l4.0 -17Z M200 272 l4.5 10 l4.5 -10Z M210 272 l4.0 14 l4.0 -14Z M219 272 l4.0 8 l4.0 -8Z M176 347 l4.0 -9 l4.0 9Z M185 347 l4.5 -15 l4.5 15Z M195 347 l4.0 -8 l4.0 8Z M204 347 l4.5 -13 l4.5 13Z M214 347 l4.0 -9 l4.0 9Z" fill="#cfc0b6"/>
+    <!-- cracks -->
+    <path d="M206 96 L192 126 L210 150 L196 172 L204 190 M192 126 L170 136 M210 150 L228 158 M300 226 L276 244 L284 268 L262 296 L268 318 M276 244 L258 250 M101 228 L122 256 L112 280 L132 304 M122 256 L140 262" fill="none" stroke="#12060c" stroke-width="2" stroke-linejoin="round"/>
+  </g>`;
 
 export function dollSVG(view = "bust") {
   // Gradients need unique ids because several dolls can be on the page at once.
@@ -78,6 +101,8 @@ export function dollSVG(view = "bust") {
   <path d="M193 256 Q200 262 207 256" fill="none" stroke="#b07a7f" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M178 290 Q189 280 200 287 Q211 280 222 290 Q200 312 178 290Z" fill="#9b1f45"/><path d="M178 290 Q200 295 222 290" fill="none" stroke="#5c0f28" stroke-width="1.8"/>
   <path d="M299 232 L281 243 L289 258 L275 275 M281 243 L268 239" fill="none" stroke="#7b4358" stroke-width="1.7" stroke-linejoin="round" opacity=".8"/>
+
+  ${view === "full" || view === "scare" ? scaryFace(id) : ""}
 
   <!-- fringe and ringlets in front -->
   <path d="M200 80 C140 74 92 122 96 214 C108 176 118 150 146 136 C166 128 188 120 200 104 C212 120 234 128 254 136 C282 150 292 176 304 214 C308 122 260 74 200 80Z" fill="url(#${id}-hair)"/>

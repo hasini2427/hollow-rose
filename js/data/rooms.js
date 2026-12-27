@@ -3,6 +3,7 @@
 //
 // Object positions are percentages of the room: x and y are the centre,
 // w is the width. "phone" holds the position used on narrow screens.
+// "tease" is the line that sends the player there from another room.
 
 export const WINGS = [
   { id: "python", name: "East Wing", language: "Python", rooms: ["nursery", "library"] },
@@ -14,6 +15,7 @@ export const ROOMS = {
   nursery: {
     name: "The Nursery",
     intro: "Dust sheets, a cold night-light, and a rocking horse that has only just stopped.",
+    tease: "In the nursery, the rocking horse has started to move.",
     objects: [
       { kind: "puzzle", id: "toybox", name: "Toy box", art: "toybox", x: 24, y: 77, w: 23, phone: { x: 30, y: 82, w: 42 } },
       { kind: "puzzle", id: "clock", name: "Cuckoo clock", art: "clock", x: 71, y: 32, w: 13, phone: { x: 76, y: 28, w: 27 } },
@@ -28,6 +30,7 @@ export const ROOMS = {
   library: {
     name: "The Library",
     intro: "Every book has been put back in the wrong place, and the fire is long dead.",
+    tease: "A light has just come on under the library door.",
     objects: [
       { kind: "puzzle", id: "ledger", name: "Guest ledger", art: "ledger", x: 42, y: 72, w: 14, phone: { x: 24, y: 83, w: 32 } },
       { kind: "puzzle", id: "will", name: "Sealed will", art: "will", x: 50, y: 29, w: 13, phone: { x: 74, y: 18, w: 32 } },
@@ -42,6 +45,7 @@ export const ROOMS = {
   mirror: {
     name: "The Mirror Hall",
     intro: "Someone has written on the glass, from the inside.",
+    tease: "In the mirror hall, something is tapping on the glass.",
     objects: [
       { kind: "puzzle", id: "mirror", name: "Fogged mirror", art: "mirror", x: 50, y: 42, w: 17, phone: { x: 52, y: 31, w: 38 } },
       { kind: "puzzle", id: "doorlog", name: "Door log", art: "doorlog", x: 21, y: 38, w: 11, phone: { x: 17, y: 56, w: 28 } },
@@ -56,6 +60,7 @@ export const ROOMS = {
   music: {
     name: "The Music Room",
     intro: "One piano key is still held down. Nobody is holding it.",
+    tease: "One piano note is playing in the music room, again and again.",
     objects: [
       { kind: "puzzle", id: "piano", name: "Piano", art: "piano", x: 26, y: 62, w: 28, phone: { x: 32, y: 66, w: 56 } },
       { kind: "puzzle", id: "phonograph", name: "Phonograph", art: "phonograph", x: 61, y: 69, w: 14, phone: { x: 78, y: 82, w: 34 } },
@@ -69,6 +74,7 @@ export const ROOMS = {
   dressing: {
     name: "The Dressing Room",
     intro: "Lavender, dust, and a dress that was never worn.",
+    tease: "In the dressing room, the wardrobe door is opening by itself.",
     objects: [
       { kind: "puzzle", id: "wardrobe", name: "Wardrobe", art: "wardrobe", x: 20, y: 48, w: 24, phone: { x: 28, y: 47, w: 48 } },
       { kind: "puzzle", id: "photo", name: "Faded photo", art: "photo", doneArt: "photoClear", x: 48, y: 28, w: 13, phone: { x: 76, y: 17, w: 34 } },
@@ -82,6 +88,7 @@ export const ROOMS = {
   attic: {
     name: "The Attic",
     intro: "The lilac ribbon ends here. She is already waiting.",
+    tease: "The attic stairs have come down. You did not touch them.",
     objects: [
       { kind: "puzzle", id: "planks", name: "Attic planks", art: "planks", doneArt: "hiddenDoor", x: 24, y: 43, w: 24, phone: { x: 32, y: 45, w: 54 } },
       { kind: "puzzle", id: "dollhouse", name: "Dollhouse", art: "dollhouse", x: 53, y: 66, w: 19, phone: { x: 27, y: 81, w: 44 } },
