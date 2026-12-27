@@ -8,7 +8,7 @@
 import { checkCSS, checkHTML } from "./check-html.js";
 
 export function createPreview(container) {
-  container.innerHTML = `<p class="small">Live preview</p>
+  container.innerHTML = `<p class="small">Live preview (shows your result)</p>
     <iframe class="preview" title="Live preview of your code" sandbox="allow-same-origin"></iframe>`;
   return container.querySelector("iframe");
 }

@@ -25,7 +25,16 @@ function stopWorker() {
   ready = null;
 }
 
-export async function runPython(code, probes = []) {
+// Only one run at a time. Without this, a player who closes one puzzle and
+// quickly runs another could be given the first puzzle's answer.
+let lastRun = Promise.resolve();
+
+export function runPython(code, probes = []) {
+  lastRun = lastRun.then(() => runNow(code, probes));
+  return lastRun;
+}
+
+async function runNow(code, probes) {
   try {
     await preparePython();
   } catch {

@@ -43,6 +43,7 @@ export function openPuzzle(id, onClose) {
           <div class="corridor-doll">${dollSVG("full")}</div>
           <div class="flames" role="img"></div>
         </div>
+        <p class="box-label">Write your code here</p>
         <div class="editor-holder"></div>
         <div class="preview-holder"></div>
         <button class="button" id="run">Turn the key</button>
@@ -66,7 +67,13 @@ export function openPuzzle(id, onClose) {
 
   let previewTimer = null;
   const preview = usesPreview(puzzle) ? createPreview(dialog.querySelector(".preview-holder")) : null;
-  if (preview) showInPreview(preview, puzzle.page(editor.getCode()));
+  if (preview) {
+    // The preview only shows the result, so a click on it goes to the editor.
+    preview.addEventListener("load", () => {
+      preview.contentDocument.addEventListener("click", () => editor.focus());
+    });
+    showInPreview(preview, puzzle.page(editor.getCode()));
+  }
 
   const runButton = dialog.querySelector("#run");
   const feedback = dialog.querySelector(".feedback");
