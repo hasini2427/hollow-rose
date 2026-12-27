@@ -140,15 +140,8 @@ const DRAWINGS = {
   smoke: () => svg(32, 44, `<path d="M16 42 Q8 34 16 26 Q24 18 14 8" fill="none" stroke="#9a7f8c" stroke-width="3" stroke-linecap="round"/>`),
   rose: () => svg(48, 48, `<circle cx="24" cy="22" r="17" fill="#9b1f45"/><path d="M24 11a11 11 0 1 1-9 17M24 17a5 5 0 1 1-4 8" fill="none" stroke="#e7a3b0" stroke-width="2.4" stroke-linecap="round"/><path d="M8 34q-6 8 4 11 6-2 6-8zM40 34q6 8-4 11-6-2-6-8z" fill="#54614a"/>`),
   bow: () => svg(120, 60, `<g fill="#b9a0d6" stroke="#6b4e8c" stroke-width="2.5" stroke-linejoin="round"><path d="M56 32 L40 58 L54 52 L60 36 L66 52 L80 58 L64 32Z"/><path d="M60 26C42 0 8 2 10 26c2 22 34 20 50 0zM60 26c18-26 52-24 50 0-2 22-34 20-50 0z"/><ellipse cx="60" cy="27" rx="9" ry="11"/></g>`),
+  star: () => svg(48, 48, `<path d="M24 3l6.2 13.4 14.6 1.8-10.8 10 2.9 14.5L24 35.4 11.1 42.7 14 28.2 3.2 18.2l14.6-1.8z" fill="#f0c063" stroke="#8a5a1a" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 10l3.6 8.4" stroke="#fff5d8" stroke-width="3" stroke-linecap="round"/>`),
   lock: () => svg(32, 40, `<path d="M8 18 V12 a8 8 0 0 1 16 0 V18" fill="none" stroke="#e8b45a" stroke-width="4"/><rect x="3" y="17" width="26" height="21" rx="4" fill="#e8b45a"/><circle cx="16" cy="26" r="3" fill="#3a1a0a"/><path d="M14.5 27h3l1 7h-5z" fill="#3a1a0a"/>`),
-
-  // Tiny furniture for the dollhouse map.
-  "mini-library": () => svg(120, 80, `<rect x="10" y="4" width="100" height="74" fill="#5a2f2a" stroke="#2f1410" stroke-width="3"/><path d="M10 28H110M10 53H110" stroke="#2f1410" stroke-width="4"/><g stroke-width="8"><path d="M20 26V10M42 26V12M86 26V10M64 51V36M98 51V34M20 76V60M74 76V58" stroke="#9b1f45"/><path d="M31 26V9M75 26V14M20 51V36M42 51V34M53 76V60M98 76V62" stroke="#b9a0d6"/><path d="M53 26V11M31 51V35M86 51V35M31 76V59M86 76V60" stroke="#e8b45a"/></g>`),
-  "mini-mirror": () => svg(120, 80, `<g stroke="#e8b45a" stroke-width="4"><ellipse cx="60" cy="40" rx="24" ry="36" fill="#8f86a8"/><ellipse cx="16" cy="46" rx="12" ry="24" fill="#6d6488"/><ellipse cx="104" cy="46" rx="12" ry="24" fill="#6d6488"/></g><path d="M50 22L68 54M60 18L72 38" stroke="#efe6f5" stroke-width="3" opacity=".7"/>`),
-  "mini-music": () => svg(120, 80, `<rect x="14" y="12" width="92" height="62" rx="4" fill="#3a1524" stroke="#8a5a3a" stroke-width="3"/><rect x="8" y="42" width="104" height="13" fill="#f4e3dc"/><path d="M20 42v7M30 42v7M46 42v7M56 42v7M66 42v7M82 42v7M92 42v7" stroke="#1c0a12" stroke-width="5"/><rect x="42" y="18" width="36" height="19" fill="#f4e3dc"/>`),
-  "mini-dressing": () => svg(120, 80, `<rect x="22" y="4" width="76" height="72" rx="6" fill="#a34a68" stroke="#4a1530" stroke-width="3"/><path d="M60 4V76" stroke="#4a1530" stroke-width="3"/><circle cx="54" cy="42" r="3" fill="#e8b45a"/><circle cx="66" cy="42" r="3" fill="#e8b45a"/><path d="M68 76 L74 50 H88 L96 76Z" fill="#b9a0d6"/>`),
-  "mini-nursery": () => DRAWINGS.horse(),
-  "mini-attic": () => dollSVG(),
 };
 
 export function art(name) {

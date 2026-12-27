@@ -17,7 +17,7 @@ export const SUSPECTS = [
   { id: "clementine", name: "Clementine Ash", role: "Best friend", detail: "She shared the nursery with Odette at the sleepover." },
 ];
 
-// A statement is found by clicking the third object in a room.
+// A statement is found by repairing the object it is hidden in.
 export const STATEMENTS = {
   "sybil-nursery": {
     suspect: "sybil",

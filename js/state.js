@@ -8,9 +8,11 @@ function newGame() {
     started: false,     // has the player read the letter?
     sound: false,
     scares: true,       // jump scares can be turned off on the title screen
-    scared: [],         // rooms where she has already jumped out
     finished: false,    // has the player seen the ending?
+    lessons: [],        // ids of finished theory levels, e.g. ["print"]
     solved: [],         // ids of solved puzzles, e.g. ["toybox"]
+    repairs: {},        // how many things are repaired in each room
+    walls: {},          // the wallpaper chosen for each room
     statements: [],     // ids of suspect statements that were found
     code: {},           // unfinished code for each puzzle
     flames: {},         // candle flames left for each puzzle

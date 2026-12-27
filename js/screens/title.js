@@ -5,8 +5,9 @@ import { dollSVG } from "../art/doll.js";
 import { art } from "../art/objects.js";
 import { setSound } from "../audio.js";
 import { LETTER, LETTER_SIGNATURE } from "../data/story.js";
-import { TOTAL_CLUES } from "../data/rooms.js";
+import { LEVELS } from "../data/levels.js";
 import { openDialog } from "../parts/dialog.js";
+import { isDone } from "../progress.js";
 import { restart, save, state } from "../state.js";
 import { showScreen } from "./router.js";
 
@@ -15,7 +16,7 @@ const scareLabel = () => (state.scares ? "Jump scares: on" : "Jump scares: off")
 export function titleScreen(app) {
   let progress = "";
   if (state.finished) progress = '<p class="title-progress">Case closed. She is still watching.</p>';
-  else if (state.started) progress = `<p class="title-progress">Your case is open: ${state.solved.length} of ${TOTAL_CLUES} clues found.</p>`;
+  else if (state.started) progress = `<p class="title-progress">Your case is open: ${LEVELS.filter(isDone).length} of ${LEVELS.length} levels finished.</p>`;
 
   app.innerHTML = `
     <div class="title-doll">${dollSVG()}</div>
@@ -23,7 +24,7 @@ export function titleScreen(app) {
     <div class="title-candle title-candle-right">${art("candle")}</div>
     <div class="title-text">
       <h1>Hollow Rose</h1>
-      <p class="title-lead">A girl vanished in 1987. Every lock in the house still obeys her code.</p>
+      <p class="title-lead">A girl vanished in 1987. Learn to code, one level at a time, and bring her house back to life.</p>
       ${progress}
       <div class="title-buttons">
         <button class="button" data-sound="on">${state.started ? "Continue" : "Enter"} with music</button>
@@ -39,7 +40,7 @@ export function titleScreen(app) {
       state.sound = button.dataset.sound === "on";
       setSound(state.sound);
       save();
-      if (state.started) showScreen("map");
+      if (state.started) showScreen("house");
       else showLetter();
     });
   });
@@ -68,7 +69,7 @@ function showLetter() {
     state.started = true;
     save();
     dialog.close();
-    showScreen("map");
+    showScreen("house");
   });
 }
 
@@ -78,7 +79,7 @@ export function askRestart() {
     className: "letter",
     html: `
       <h2>Start again?</h2>
-      <p>This erases every clue you have found and all the code you have written.</p>
+      <p>This erases every level, star and clue, and all the code you have written.</p>
       <div class="row">
         <button class="button" data-close>Keep my case</button>
         <button class="button button-danger" id="erase">Erase and restart</button>

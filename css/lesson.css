@@ -1,0 +1,34 @@
+/* lesson.css: the theory cards and quick questions */
+
+.lesson-card { width: min(96vw, 42rem); min-height: min(88dvh, 30rem); }
+.lesson-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+.lesson-top .flames { position: static; }
+.lesson-top .flames svg { width: 24px; }
+progress { width: 100%; height: 12px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--paper-deep); }
+progress::-webkit-progress-bar { background: var(--paper-deep); }
+progress::-webkit-progress-value { background: var(--berry); }
+progress::-moz-progress-bar { background: var(--berry); }
+
+.theory { font-size: 1.35rem; line-height: 1.45; }
+.question { font: 600 1.5rem/1.3 var(--body); margin-bottom: .75rem; outline: 0; }
+.printed { margin: 0 0 1rem; padding: .6rem 1rem; white-space: pre-wrap; background: #fff6ef; border: 1px solid var(--rose); border-radius: 6px; }
+.lesson-card .small { margin-bottom: .25rem; }
+.gap { padding: 0 .5em; background: var(--gold); color: var(--ink); border-radius: 4px; }
+
+.options { display: grid; gap: .6rem; margin: .5rem 0 1rem; }
+.option { min-height: 50px; padding: .5rem 1rem; text-align: left; white-space: pre-wrap; background: #fff6ef; border: 2px solid var(--rose); border-radius: 10px; }
+.options-code .option { font-family: var(--mono); font-size: 1rem; }
+.option:disabled { opacity: .55; cursor: default; }
+.option.is-right { opacity: 1; background: #f8e2b4; border-color: #a8772a; }
+@media (hover: hover) { .option:not(:disabled):hover { border-color: var(--berry); } }
+
+.built { display: grid; gap: .4rem; min-height: 4rem; padding: .75rem; background: var(--wine-soft); border-radius: 6px; }
+.built p { margin: auto; color: var(--rose); font-family: var(--body); }
+
+.type-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.type-box { flex: 1; min-width: 10rem; min-height: 48px; padding: .4rem 1rem; font: 1.1rem var(--mono); color: var(--ink); background: #fff6ef; border: 2px solid var(--rose); border-radius: 10px; }
+
+/* small pictures of what HTML and CSS code makes */
+.sample-box { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--berry); color: #fff5f0; border-radius: 4px; }
+.sample-row { display: flex; gap: 2px; }
+.sample-button { display: inline-block; padding: .2rem 1rem; background: #ddd; color: #222; border: 1px solid #888; }

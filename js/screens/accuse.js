@@ -32,7 +32,7 @@ export function accuseScreen(app) {
       <button class="button">Accuse</button>
     </form>`;
 
-  addTopBar(app, { title: "The Accusation", backTo: "map", backLabel: "Map" });
+  addTopBar(app, { title: "The Accusation", backTo: "house", backLabel: "Back" });
 
   app.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();

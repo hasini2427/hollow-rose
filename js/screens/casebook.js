@@ -1,15 +1,17 @@
 // casebook.js
 // The Case Book: everything found so far, in three tabs.
 
+import { LEVELS } from "../data/levels.js";
 import { PUZZLES } from "../data/puzzles.js";
 import { TOTAL_CLUES } from "../data/rooms.js";
 import { STATEMENTS, SUSPECTS } from "../data/story.js";
 import { portraitSVG } from "../art/portraits.js";
 import { escapeHTML, openDialog } from "../parts/dialog.js";
+import { isDone } from "../progress.js";
 import { state } from "../state.js";
 
 function cluesTab() {
-  if (state.solved.length === 0) return "<p>No clues yet. Open a locked object to find your first one.</p>";
+  if (state.solved.length === 0) return "<p>No clues yet. Finish a code level to find your first one.</p>";
   return `<p class="small">${state.solved.length} of ${TOTAL_CLUES} found</p><ul class="clues">${state.solved
     .map((id) => `<li><h3>${PUZZLES[id].clue.title}</h3><p>${PUZZLES[id].clue.text}</p></li>`).join("")}</ul>`;
 }
@@ -30,21 +32,27 @@ function suspectsTab() {
   }).join("");
 }
 
-function lessonsTab() {
-  if (state.solved.length === 0) return "<p>Each lesson is copied here once you solve its lock.</p>";
-  return state.solved.map((id) => {
-    const puzzle = PUZZLES[id];
+// Everything taught so far, in level order, so it can be read again.
+function theoryTab() {
+  const done = LEVELS.filter(isDone);
+  if (done.length === 0) return "<p>Everything you learn is copied here after each level.</p>";
+  const example = ({ code, output }) => `
+    ${code ? `<pre class="code">${escapeHTML(code)}</pre>` : ""}
+    ${output ? `<p class="small">Result: <code>${escapeHTML(output)}</code></p>` : ""}`;
+
+  return done.map(({ number, lesson, puzzle }) => {
+    const cards = lesson
+      ? lesson.steps.filter((step) => step.teach)
+      : [{ teach: puzzle.lesson, code: puzzle.example, output: puzzle.exampleOutput }];
     return `
       <article class="lesson">
-        <h3>${puzzle.topic}</h3>
-        ${puzzle.lesson.map((text) => `<p>${text}</p>`).join("")}
-        <pre class="code">${escapeHTML(puzzle.example)}</pre>
-        <p class="small">Result: <code>${escapeHTML(puzzle.exampleOutput)}</code></p>
+        <h3>${number}. ${(lesson ?? puzzle).topic}</h3>
+        ${cards.map((card) => card.teach.map((text) => `<p>${text}</p>`).join("") + example(card)).join("")}
       </article>`;
   }).join("");
 }
 
-const TABS = { Clues: cluesTab, Suspects: suspectsTab, Lessons: lessonsTab };
+const TABS = { Clues: cluesTab, Suspects: suspectsTab, Theory: theoryTab };
 
 export function openCaseBook() {
   const names = Object.keys(TABS);

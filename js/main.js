@@ -6,12 +6,10 @@ import { registerScreen, showScreen } from "./screens/router.js";
 import { accuseScreen } from "./screens/accuse.js";
 import { endingScreen } from "./screens/ending.js";
 import { titleScreen } from "./screens/title.js";
-import { mapScreen } from "./screens/map.js";
-import { roomScreen } from "./screens/room.js";
+import { houseScreen } from "./screens/house.js";
 
 registerScreen("title", titleScreen);
-registerScreen("map", mapScreen);
-registerScreen("room", roomScreen);
+registerScreen("house", houseScreen);
 registerScreen("accuse", accuseScreen);
 registerScreen("ending", endingScreen);
 

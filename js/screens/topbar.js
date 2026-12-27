@@ -1,5 +1,5 @@
 // topbar.js
-// The bar at the top of the map and the rooms.
+// The bar at the top of the house and the accusation.
 
 import { setSound } from "../audio.js";
 import { TOTAL_CLUES } from "../data/rooms.js";

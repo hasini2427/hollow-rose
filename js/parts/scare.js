@@ -7,14 +7,8 @@ import { state } from "../state.js";
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-let lastScare = 0;
-
-// True if enough time has passed for another surprise to work.
-export const canScare = () => state.scares && Date.now() - lastScare > 15000;
-
 export async function jumpScare() {
   if (!state.scares) return;
-  lastScare = Date.now();
 
   // A <dialog> sits above every other pop-up and stops stray clicks.
   const screen = document.createElement("dialog");

@@ -11,7 +11,6 @@ import { escapeHTML, openDialog } from "../parts/dialog.js";
 import { createPreview, showInPreview } from "../runners/html.js";
 import { explain, LANGUAGE_NAMES, runCode, usesPreview } from "../runners/run.js";
 import { flamesLeft, isSolved, markSolved, save, state } from "../state.js";
-import { askRiddle } from "./riddle.js";
 
 const MAX_FLAMES = 3;
 
@@ -34,12 +33,14 @@ export function openPuzzle(id, onClose) {
         <p class="small">${languageName}: ${puzzle.topic}</p>
         <h2>${puzzle.title}</h2>
         <div class="task"><h3>The lock asks</h3><p>${puzzle.task}</p></div>
-        <h3>What you need to know</h3>
+        <details>
+        <summary>Remind me of the theory</summary>
         ${puzzle.lesson.map((text) => `<p>${text}</p>`).join("")}
         <p class="small">For example:</p>
         <pre class="code">${escapeHTML(puzzle.example)}</pre>
         <p class="small">Result: <code>${escapeHTML(puzzle.exampleOutput)}</code></p>
         ${puzzle.exampleNote ? `<p class="small">${puzzle.exampleNote}</p>` : ""}
+        </details>
         <div class="hints"></div>
       </div>
       <div class="diary-page">
@@ -101,17 +102,12 @@ export function openPuzzle(id, onClose) {
     drawFlames();
   }
 
-  function candleOut() {
-    askRiddle(puzzle.language, {
-      onRelit() {
-        state.flames[id] = MAX_FLAMES;
-        save();
-        drawFlames();
-        say("good", "The candle catches again", "She steps back into the dark. You have three flames.");
-        editor.focus();
-      },
-      onLeave: () => dialog.close(),
-    });
+  async function candleOut() {
+    await jumpScare();
+    state.flames[id] = MAX_FLAMES;
+    save();
+    drawFlames();
+    say("bad", "All three flames went out", "You light the candle again with shaking hands. Open a hint if you need one.");
   }
 
   // ---- feedback ----
@@ -183,7 +179,7 @@ export function openPuzzle(id, onClose) {
     loseFlame();
     playHeartbeat();
     say("bad", "A flame goes out. She is closer.", problem, outputBox(result.output));
-    if (flamesLeft(id) <= 0) jumpScare().then(candleOut);
+    if (flamesLeft(id) <= 0) candleOut();
   }
 
   // ---- hints ----
@@ -214,6 +210,5 @@ export function openPuzzle(id, onClose) {
   drawFlames();
   drawHints();
   if (isSolved(id)) showClue();
-  else if (flamesLeft(id) <= 0) candleOut();
   else if (matchMedia("(hover: hover)").matches) editor.focus();   // on a phone this would open the keyboard
 }
