@@ -1,0 +1,24 @@
+/* trade.css: price charts and the practice market */
+
+.chart-box { margin: .25rem 0 .75rem; padding: .5rem; background: var(--wine-soft); border-radius: 6px; }
+.chart { max-height: 34dvh; }
+.lesson-card .chart { max-height: 25dvh; }
+.market-title { padding-right: 4rem; }
+.chart text { fill: var(--paper); font: 14px var(--body); }
+.chart path, .chart rect, .chart polyline { fill: none; stroke-width: 2; }
+.chart .chart-grid { stroke: #ffffff26; stroke-width: 1; }
+.chart-up path, .chart-up rect { stroke: #f3cf82; }
+.chart-down path, .chart .chart-down rect { stroke: #b9a0d6; }
+.chart .chart-down rect { fill: #b9a0d6; }
+.chart .chart-line { stroke: #ff9db0; stroke-dasharray: 7 5; }
+.chart .chart-name { fill: #ff9db0; }
+.chart .chart-average { stroke: #ffffff; stroke-width: 3; }
+
+.trade-card { width: min(96vw, 46rem); }
+.numbers { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 0 0 .5rem; }
+.numbers dt { font-size: 1rem; line-height: 1.2; }
+.numbers dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.market-says { min-height: 3em; margin-bottom: .5rem; padding: .5rem .9rem; background: var(--paper-deep); border-radius: 6px; }
+.trade-row { align-items: center; margin-bottom: .5rem; }
+.trade-row select { min-height: 44px; padding: 0 .5rem; font: inherit; color: var(--ink); background: #fff6ef; border: 1px solid var(--rose); border-radius: 8px; }
+.trade-row .button:disabled { cursor: not-allowed; }

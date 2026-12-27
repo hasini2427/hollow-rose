@@ -48,6 +48,30 @@ export const REPAIRS = {
     { label: "Open the suitcase", items: ["clementine-attic"], says: "It was packed for the first train. There is a note inside. It is in your Case Book." },
     { label: "Take down the planks", items: ["planks", "dollhouse"], says: "There is a door. The doll steps aside for you." },
   ],
+
+  // ---- the trading section ----
+
+  counting: [
+    { label: "Fix the ticker machine", items: ["ticker"], says: "It prints one line: WELCOME BACK. You have never been here before." },
+    { label: "Polish the market bell", items: ["bell"], says: "It rings once when you turn your back." },
+    { label: "Choose new wallpaper", walls: true, says: "Behind the paper, someone has added up a very large debt." },
+    { label: "Balance the scales", items: ["scales"], says: "They tip to one side. Nothing you can see is sitting on them." },
+    { label: "Count the coins", items: ["coins"], says: "There is one coin more every time you count." },
+  ],
+  candles: [
+    { label: "Light the candelabra", items: ["candelabra"], says: "The flames rise and fall like a chart." },
+    { label: "Clean the window", items: ["window"], says: "It should show only earth, down here. It shows the moon." },
+    { label: "Choose new wallpaper", walls: true, says: "The wall is warm where a small hand was resting." },
+    { label: "Turn the hourglass", items: ["hourglass"], says: "The sand falls upwards. The doll nods." },
+    { label: "Hang the great chart", items: ["chartboard"], says: "It ends at today. In pencil, someone has drawn tomorrow and rubbed it out." },
+  ],
+  vault: [
+    { label: "Wind the clock", items: ["clock"], says: "It ticks. So does something inside the safe." },
+    { label: "Dust the ledger", items: ["ledger"], says: "Your name is on the last page, with no number beside it." },
+    { label: "Choose new wallpaper", walls: true, says: "You hear a coin roll across the floor and stop by your foot." },
+    { label: "Mend the money bag", items: ["moneybag"], says: "It is lighter than before. The doll hides her hands." },
+    { label: "Open the safe", items: ["safe"], says: "Inside is one lilac ribbon, tied around nothing." },
+  ],
 };
 
 export const WALLPAPERS = { rose: "Rose stripes", lilac: "Lilac dots", midnight: "Midnight lattice" };

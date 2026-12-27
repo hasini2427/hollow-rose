@@ -4,6 +4,7 @@
 
 import { art } from "../art/objects.js";
 import { playHeartbeat, setDanger } from "../audio.js";
+import { chartSVG } from "../parts/chart.js";
 import { createEditor } from "../parts/editor.js";
 import { escapeHTML, openDialog } from "../parts/dialog.js";
 import { jumpScare } from "../parts/scare.js";
@@ -23,6 +24,8 @@ function shuffle(list) {
 
 const codeBox = (code) =>
   code ? `<pre class="code">${escapeHTML(code).replace("___", '<span class="gap">?</span>')}</pre>` : "";
+
+const chartBox = (step) => (step.chart ? `<div class="chart-box">${chartSVG(step.chart, step)}</div>` : "");
 
 // onClose is told whether the level was finished.
 export function openLesson(level, onClose) {
@@ -122,7 +125,7 @@ export function openLesson(level, onClose) {
   function teach(step) {
     card.innerHTML = `
       ${step.teach.map((text) => `<p class="theory">${text}</p>`).join("")}
-      ${codeBox(step.code)}
+      ${codeBox(step.code)}${chartBox(step)}
       ${step.output ? `<p class="small">It prints:</p><pre class="printed">${escapeHTML(step.output)}</pre>` : ""}
       ${step.shows ? `<p class="small">It looks like this:</p><div class="printed shown">${step.shows}</div>` : ""}
       <button class="button">I understand</button>`;
@@ -144,7 +147,7 @@ export function openLesson(level, onClose) {
     const isCode = step.code || step.options.some((option) => option.includes("<"));
     card.innerHTML = `
       <h2 class="question" tabindex="-1">${escapeHTML(question)}</h2>
-      ${codeBox(step.code)}
+      ${codeBox(step.code)}${chartBox(step)}
       <div class="options ${isCode ? "options-code" : ""}">
         ${shuffle(step.options).map((option) => `<button class="option">${escapeHTML(option)}</button>`).join("")}
       </div>`;
@@ -157,13 +160,15 @@ export function openLesson(level, onClose) {
           right(step);
         } else {
           button.disabled = true;
-          wrong("Look at the code again and try another answer.");
+          wrong(step.code ? "Look at the code again and try another answer." : "Think about the card before this one, then try another answer.");
         }
       });
     });
   }
 
   function order(step) {
+    const font = level.language === "trading" ? "" : "options-code";
+    const program = level.language === "trading" ? "Your list" : "Your program";
     let chosen = [];
     const pieces = shuffle(step.lines);
     if (pieces.join() === step.lines.join()) pieces.reverse();
@@ -172,14 +177,14 @@ export function openLesson(level, onClose) {
       const button = (line, where) => `<button class="option" data-${where}="${pieces.indexOf(line)}">${escapeHTML(line)}</button>`;
       card.innerHTML = `
         <h2 class="question" tabindex="-1">${escapeHTML(step.order)}</h2>
-        <div class="built options-code" aria-label="Your program">${chosen.map((line) => button(line, "take")).join("") || "<p>Your program goes here.</p>"}</div>
-        <div class="options options-code">${pieces.filter((line) => !chosen.includes(line)).map((line) => button(line, "add")).join("")}</div>
+        <div class="built ${font}" aria-label="${program}">${chosen.map((line) => button(line, "take")).join("") || `<p>${program} goes here.</p>`}</div>
+        <div class="options ${font}">${pieces.filter((line) => !chosen.includes(line)).map((line) => button(line, "add")).join("")}</div>
         <button class="button" id="check" ${chosen.length < pieces.length ? "disabled" : ""}>Check</button>`;
       card.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => change([...chosen, pieces[b.dataset.add]])));
       card.querySelectorAll("[data-take]").forEach((b) => b.addEventListener("click", () => change(chosen.filter((line) => line !== pieces[b.dataset.take]))));
       card.querySelector("#check").addEventListener("click", () => {
         if (chosen.join("\n") === step.lines.join("\n")) right(step);
-        else wrong("Tap a line in your program to take it out, then try another order.");
+        else wrong("Tap a line you have placed to take it out, then try another order.");
       });
     }
     function change(lines) {
@@ -207,10 +212,11 @@ export function openLesson(level, onClose) {
     card.querySelector("form").addEventListener("submit", (event) => {
       event.preventDefault();
       if (input.value.trim().replace(/;$/, "").toLowerCase() === step.answer) {
-        card.querySelector(".gap").textContent = step.answer;
+        const gap = card.querySelector(".gap");
+        if (gap) gap.textContent = step.answer;
         right(step);
       } else {
-        wrong("Check the spelling and every symbol.");
+        wrong(step.code ? "Check the spelling and every symbol." : "Work it out again, one step at a time.");
       }
     });
     if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true });

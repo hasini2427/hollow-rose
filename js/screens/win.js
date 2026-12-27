@@ -20,7 +20,7 @@ export async function showWin(level) {
     html: `
       <div class="win-star">${art("star")}</div>
       <h2>Level ${level.number} complete</h2>
-      <p>${level.lesson ? escapeHTML(level.lesson.learned) : `You found a clue: ${level.puzzle.clue.title}.`}</p>
+      <p>${level.learned ? escapeHTML(level.learned) : `You found a clue: ${level.puzzle.clue.title}.`}</p>
       ${beat ? `<p class="win-beat">${beat.text}</p>` : ""}
       <button class="button button-big" data-close>Use my star</button>`,
     onClose: () => document.querySelector("#next")?.focus({ preventScroll: true }),

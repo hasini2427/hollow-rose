@@ -1,5 +1,5 @@
 // rooms.js
-// The six rooms of the house, in the order they open, and where everything stands.
+// Every room, and where everything stands in it. courses.js holds their order.
 //
 // Object positions are percentages of the room: x and y are the centre,
 // w is the width. "phone" holds the position used on narrow screens.
@@ -86,6 +86,45 @@ export const ROOMS = {
       { art: "cobweb", x: 6, y: 9, w: 12, phone: { x: 13, y: 7, w: 26 } },
       { art: "roundwindow", x: 62, y: 23, w: 13, phone: { x: 74, y: 16, w: 32 } },
       { art: "doll", x: 72, y: 62, w: 10, phone: { x: 76, y: 58, w: 20 } },
+    ],
+  },
+
+  // ---- the trading section ----
+
+  counting: {
+    name: "The Counting Room",
+    tease: "Below the stairs, someone is counting coins.",
+    objects: [],
+    decorations: [
+      { art: "ticker", x: 19, y: 66, w: 15, phone: { x: 24, y: 62, w: 34 } },
+      { art: "bell", x: 34, y: 25, w: 11, phone: { x: 24, y: 20, w: 26 } },
+      { art: "scales", x: 80, y: 66, w: 19, phone: { x: 78, y: 62, w: 40 } },
+      { art: "coins", x: 57, y: 80, w: 14, phone: { x: 72, y: 88, w: 32 } },
+      { art: "doll", x: 45, y: 66, w: 10, phone: { x: 48, y: 76, w: 19 } },
+    ],
+  },
+  candles: {
+    name: "The Candle Room",
+    tease: "Every candle in the next room has lit itself, except one.",
+    objects: [],
+    decorations: [
+      { art: "chartboard", x: 47, y: 33, w: 27, phone: { x: 58, y: 23, w: 62 } },
+      { art: "window", x: 80, y: 31, w: 14, phone: { x: 15, y: 16, w: 25 } },
+      { art: "candelabra", x: 17, y: 52, w: 15, phone: { x: 21, y: 62, w: 34 } },
+      { art: "hourglass", x: 82, y: 76, w: 9, phone: { x: 82, y: 80, w: 23 } },
+      { art: "doll", x: 62, y: 72, w: 10, phone: { x: 55, y: 74, w: 20 } },
+    ],
+  },
+  vault: {
+    name: "The Vault",
+    tease: "The vault is unlocked. It has been shut since 1987.",
+    objects: [],
+    decorations: [
+      { art: "clock", x: 78, y: 28, w: 12, phone: { x: 82, y: 21, w: 26 } },
+      { art: "safe", x: 26, y: 54, w: 24, phone: { x: 32, y: 48, w: 54 } },
+      { art: "ledger", x: 82, y: 72, w: 13, phone: { x: 80, y: 66, w: 30 } },
+      { art: "moneybag", x: 50, y: 81, w: 12, phone: { x: 27, y: 87, w: 28 } },
+      { art: "doll", x: 64, y: 67, w: 10, phone: { x: 55, y: 78, w: 19 } },
     ],
   },
 };

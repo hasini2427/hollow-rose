@@ -5,13 +5,14 @@
 import { dollSVG } from "../art/doll.js";
 import { art } from "../art/objects.js";
 import { playBreath, playKnock, playSolved } from "../audio.js";
+import { COURSES, courseOf } from "../data/courses.js";
 import { levelsIn } from "../data/levels.js";
 import { REPAIRS, WALLPAPERS } from "../data/repairs.js";
 import { ROOMS } from "../data/rooms.js";
 import { STATEMENTS } from "../data/story.js";
 import { openDialog } from "../parts/dialog.js";
 import { jumpScare } from "../parts/scare.js";
-import { currentRoom, isDone, isOpen, isRoomOpen, nextLevel, nextRepair, repairsDone, ROOM_ORDER } from "../progress.js";
+import { currentRoom, isDone, isOpen, isRoomOpen, nextLevel, nextRepair, repairsDone } from "../progress.js";
 import { LANGUAGE_NAMES } from "../runners/run.js";
 import { preparePython } from "../runners/python.js";
 import { save, state } from "../state.js";
@@ -19,6 +20,7 @@ import { openLesson } from "./lesson.js";
 import { openPuzzle } from "./puzzle.js";
 import { showScreen } from "./router.js";
 import { addTopBar } from "./topbar.js";
+import { openTrade } from "./trade.js";
 import { showWin } from "./win.js";
 
 // Positions go into CSS variables. house.css picks the phone ones on small screens.
@@ -74,7 +76,8 @@ function drawPath(roomId) {
 
 function nextStep(roomId) {
   const repair = nextRepair(roomId);
-  const level = nextLevel();
+  const course = COURSES[courseOf(roomId)];
+  const level = nextLevel(courseOf(roomId));
   if (repair) {
     return {
       says: "You have a star. Use it to bring this room back to life.",
@@ -82,24 +85,31 @@ function nextStep(roomId) {
       go: () => (repair.walls ? chooseWallpaper(roomId) : finishRepair(roomId)),
     };
   }
+  if (!level && course.end) {
+    return { says: course.end.says, label: course.end.label, go: () => showLastPage(course.end) };
+  }
   if (!level) {
     return { says: "The house is whole again. Four people are waiting downstairs.", label: "Name the culprit", go: () => showScreen("accuse") };
   }
   if (level.room !== roomId) {
     return { says: ROOMS[level.room].tease, label: `Go to ${ROOMS[level.room].name.replace("The", "the")}`, go: () => showScreen("house", { roomId: level.room }) };
   }
+  let says = `Next you will learn: ${level.topic}.`;
+  if (level.puzzle) says = `Now write real code to open this lock: ${level.topic}.`;
+  if (level.market) says = `Now try it with pretend coins: ${level.topic}.`;
   return {
-    says: level.lesson ? `Next you will learn: ${level.lesson.topic}.` : `Now write real code to open this lock: ${level.puzzle.topic}.`,
+    says,
     label: `Play level ${level.number}`,
     go: () => playLevel(level),
   };
 }
 
-export function houseScreen(app, { roomId = currentRoom(), says, justFixed = [] }) {
+export function houseScreen(app, { courseId = "code", roomId = currentRoom(courseId), says, justFixed = [] }) {
+  const { rooms } = COURSES[courseOf(roomId)];
   const step = nextStep(roomId);
-  const index = ROOM_ORDER.indexOf(roomId);
-  const before = ROOM_ORDER[index - 1];
-  const after = ROOM_ORDER[index + 1];
+  const index = rooms.indexOf(roomId);
+  const before = rooms[index - 1];
+  const after = rooms[index + 1];
 
   app.innerHTML = `
     ${drawScene(roomId, justFixed)}
@@ -111,11 +121,11 @@ export function houseScreen(app, { roomId = currentRoom(), says, justFixed = [] 
     ${drawPath(roomId)}
     <nav class="rooms" aria-label="Rooms">
       <button class="link" id="before" ${before ? "" : "disabled"}>Previous room</button>
-      <span>Room ${index + 1} of ${ROOM_ORDER.length}: ${roomLanguage(roomId)}</span>
+      <span>Room ${index + 1} of ${rooms.length}: ${roomLanguage(roomId)}</span>
       <button class="link" id="after" ${after && isRoomOpen(after) ? "" : "disabled"}>Next room</button>
     </nav>`;
 
-  addTopBar(app, { title: ROOMS[roomId].name, backTo: "title", backLabel: "Leave" });
+  addTopBar(app, { title: ROOMS[roomId].name, backTo: "sections", backLabel: "Doors" });
 
   app.querySelector("#next").addEventListener("click", step.go);
   app.querySelector("#before").addEventListener("click", () => showScreen("house", { roomId: before }));
@@ -133,7 +143,7 @@ export function houseScreen(app, { roomId = currentRoom(), says, justFixed = [] 
 
 const roomLanguage = (roomId) => {
   const { language } = levelsIn(roomId)[0];
-  return language === "html" ? "HTML and CSS" : LANGUAGE_NAMES[language];
+  return { html: "HTML and CSS", trading: "Trading" }[language] ?? LANGUAGE_NAMES[language];
 };
 
 // ---- levels ----
@@ -145,7 +155,18 @@ function playLevel(level) {
     if (won && firstTime) showWin(level);
   };
   if (level.lesson) openLesson(level, onClose);
+  else if (level.market) openTrade(level, onClose);
   else openPuzzle(level.id, onClose);
+}
+
+// ---- the end of the trading section ----
+
+function showLastPage({ title, lines }) {
+  openDialog({
+    label: title,
+    className: "letter",
+    html: `<h2>${title}</h2>${lines.map((line) => `<p>${line}</p>`).join("")}<button class="button" data-close>Close the ledger</button>`,
+  });
 }
 
 // ---- repairs ----

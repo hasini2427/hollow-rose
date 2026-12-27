@@ -130,6 +130,27 @@ const DRAWINGS = {
   // ---- menus ----
   doll: () => dollSVG("full"),
 
+  // ---- the trading section ----
+  coins: () => svg(170, 130, `<ellipse cx="85" cy="122" rx="78" ry="7" fill="#0d0408" opacity=".5"/><g fill="#e8b45a" stroke="#7a4d14" stroke-width="3">
+    ${[[42, 6], [85, 9], [128, 4]].map(([x, count]) => Array.from({ length: count }, (_, i) => `<path d="M${x - 24} ${108 - i * 11}v8a24 7 0 0 0 48 0v-8z"/><ellipse cx="${x}" cy="${108 - i * 11}" rx="24" ry="7" fill="#f3cf82"/>`).join("")).join("")}</g>`),
+  safe: () => svg(230, 230, `<ellipse cx="115" cy="222" rx="104" ry="7" fill="#0d0408" opacity=".5"/><path d="M30 204h30v16h-30zM170 204h30v16h-30z" fill="#2b1722"/>
+    <rect x="12" y="10" width="206" height="198" rx="12" fill="#4a3a5c" stroke="#1f1428" stroke-width="5"/><rect x="32" y="30" width="166" height="158" rx="8" fill="#5f4b76" stroke="#e8b45a" stroke-width="4"/>
+    <circle cx="96" cy="108" r="36" fill="#2b2038" stroke="#e8b45a" stroke-width="6"/><circle cx="96" cy="108" r="9" fill="#e8b45a"/><path d="M96 78v14M96 124v14M66 108h14M112 108h14" stroke="#f4e3dc" stroke-width="4"/>
+    <path d="M160 82v52" stroke="#e8b45a" stroke-width="10" stroke-linecap="round"/><path d="M198 58h14v26h-14zM198 134h14v26h-14z" fill="#e8b45a"/>`),
+  scales: () => svg(220, 210, `<ellipse cx="110" cy="202" rx="62" ry="6" fill="#0d0408" opacity=".5"/><path d="M66 184h88v14h-88z" fill="#8a5a3a" stroke="#3a1a0a" stroke-width="3"/>
+    <path d="M110 26V186M28 56Q110 26 192 56" fill="none" stroke="#e8b45a" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="24" r="10" fill="#e8b45a" stroke="#7a4d14" stroke-width="3"/>
+    <path d="M30 56L6 128h48zM190 56l-24 72h48z" fill="none" stroke="#f3cf82" stroke-width="2.5"/><path d="M2 128h56q-6 24-28 24T2 128zM162 128h56q-6 24-28 24t-28-24z" fill="#e8b45a" stroke="#7a4d14" stroke-width="3"/>`),
+  ticker: () => svg(170, 240, `<ellipse cx="85" cy="232" rx="58" ry="6" fill="#0d0408" opacity=".5"/><path d="M62 130h46l12 98h-70z" fill="#6d3a2e" stroke="#2f1410" stroke-width="4"/>
+    <path d="M28 128Q28 24 85 24t57 104z" fill="#b9a0d6" opacity=".35" stroke="#e9dff5" stroke-width="4"/><circle cx="85" cy="90" r="24" fill="#e8b45a" stroke="#7a4d14" stroke-width="4"/><path d="M85 74v32M69 90h32" stroke="#7a4d14" stroke-width="4"/>
+    <rect x="20" y="122" width="130" height="16" rx="5" fill="#8a5a3a" stroke="#2f1410" stroke-width="3"/><path d="M34 112q-22 30-10 60t-8 48" fill="none" stroke="#f4e3dc" stroke-width="13"/><path d="M33 118q-20 28-8 54t-7 44" fill="none" stroke="#9b1f45" stroke-width="3" stroke-dasharray="7 5"/>`),
+  bell: () => svg(130, 150, `<path d="M65 4v24" stroke="#e8b45a" stroke-width="7"/><path d="M65 22c34 0 34 52 44 84H21c10-32 10-84 44-84z" fill="#e8b45a" stroke="#7a4d14" stroke-width="4"/><path d="M44 44q-6 24-9 48" stroke="#fbe6b4" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="14" y="104" width="102" height="13" rx="6" fill="#c98f3c" stroke="#7a4d14" stroke-width="3"/><circle cx="65" cy="129" r="11" fill="#7a4d14"/>`),
+  hourglass: () => svg(110, 180, `<ellipse cx="55" cy="174" rx="46" ry="5" fill="#0d0408" opacity=".5"/><path d="M22 20Q22 66 50 88 22 110 22 158h66q0-48-28-70 28-22 28-68z" fill="#e9dff5" opacity=".5" stroke="#f4e3dc" stroke-width="4"/><path d="M34 48h42q-6 22-21 34-15-12-21-34zM28 156q4-26 27-34 23 8 27 34z" fill="#d39aa3"/><path d="M8 8h94v14H8zM8 156h94v14H8z" fill="#8a5a3a" stroke="#3a1a0a" stroke-width="3"/>`),
+  moneybag: () => svg(150, 160, `<ellipse cx="75" cy="152" rx="64" ry="7" fill="#0d0408" opacity=".5"/><path d="M52 14q22 12 46 0l-10 34q56 30 50 78-3 24-63 24t-63-24q-6-48 50-78z" fill="#b98a70" stroke="#4a2a1c" stroke-width="4" stroke-linejoin="round"/><path d="M56 48q19 9 38 0" stroke="#b9a0d6" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="75" cy="102" r="22" fill="#e8b45a" stroke="#7a4d14" stroke-width="3"/><path d="M75 90l9 12-9 12-9-12z" fill="#7a4d14"/>`),
+  candelabra: () => svg(170, 290, `<ellipse cx="85" cy="282" rx="52" ry="6" fill="#0d0408" opacity=".5"/><path d="M85 110V262M28 104Q28 156 85 156t57-52" fill="none" stroke="#e8b45a" stroke-width="8"/><path d="M44 278q8-24 41-24t41 24z" fill="#e8b45a" stroke="#7a4d14" stroke-width="3"/>
+    ${[28, 85, 142].map((x) => `<rect x="${x - 9}" y="54" width="18" height="50" rx="3" fill="#f4e3dc"/><path d="M${x} 16q13 18 6 30-6 8-12 0-7-12 6-30z" fill="#e8b45a"/><path d="M${x - 15} 102h30v9h-30z" fill="#c98f3c"/>`).join("")}`),
+  chartboard: () => svg(300, 190, `<rect x="5" y="5" width="290" height="180" rx="6" fill="#2c1220" stroke="#e8b45a" stroke-width="9"/><path d="M22 60H278M22 100H278M22 140H278" stroke="#6b4a5c" stroke-width="2"/>
+    ${[[46, 118, 40, 1], [82, 96, 34, 1], [118, 88, 30, 0], [154, 64, 44, 1], [190, 58, 38, 0], [226, 76, 40, 0], [258, 50, 60, 1]].map(([x, y, h, up]) => `<path d="M${x} ${y - 12}v${h + 24}" stroke="${up ? "#f3cf82" : "#b9a0d6"}" stroke-width="3"/><rect x="${x - 10}" y="${y}" width="20" height="${h}" fill="${up ? "#2c1220" : "#b9a0d6"}" stroke="${up ? "#f3cf82" : "#b9a0d6"}" stroke-width="3"/>`).join("")}`),
+
   candle: () => svg(60, 130, `
     <g class="flame"><path d="M30 4 Q46 30 40 44 Q36 54 30 54 Q24 54 20 44 Q14 30 30 4Z" fill="#e8b45a"/><path d="M30 24 Q38 38 35 46 Q30 52 25 46 Q22 38 30 24Z" fill="#fff3d0"/></g>
     <path d="M30 50 V62" stroke="#2a0e1b" stroke-width="3"/>

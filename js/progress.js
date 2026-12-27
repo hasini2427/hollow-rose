@@ -1,20 +1,19 @@
 // progress.js
 // Works out which levels are open and what the player should do next.
 // A finished level gives one star. A repair uses one star from the same room.
+// Each section (see courses.js) moves forward on its own.
 
-import { LEVELS, levelsIn } from "./data/levels.js";
+import { COURSES } from "./data/courses.js";
+import { levelsIn, levelsOf } from "./data/levels.js";
 import { REPAIRS } from "./data/repairs.js";
-import { ROOMS } from "./data/rooms.js";
 import { isSolved, state } from "./state.js";
 
-export const ROOM_ORDER = Object.keys(ROOMS);
+export const isDone = (level) => (level.puzzle ? isSolved(level.id) : state.lessons.includes(level.id));
 
-export const isDone = (level) => (level.lesson ? state.lessons.includes(level.id) : isSolved(level.id));
+// The first level that is not done yet. undefined when the section is finished.
+export const nextLevel = (courseId) => levelsOf(courseId).find((level) => !isDone(level));
 
-// The first level that is not done yet. undefined when all 30 are done.
-export const nextLevel = () => LEVELS.find((level) => !isDone(level));
-
-export const isOpen = (level) => isDone(level) || level === nextLevel();
+export const isOpen = (level) => isDone(level) || level === nextLevel(level.course);
 
 export const repairsDone = (roomId) => state.repairs[roomId] ?? 0;
 
@@ -25,7 +24,9 @@ export function nextRepair(roomId) {
 }
 
 // The room to show first: one with a star to use, or else the next level's room.
-export const currentRoom = () =>
-  ROOM_ORDER.find((roomId) => nextRepair(roomId)) ?? nextLevel()?.room ?? ROOM_ORDER.at(-1);
+export function currentRoom(courseId) {
+  const { rooms } = COURSES[courseId];
+  return rooms.find((roomId) => nextRepair(roomId)) ?? nextLevel(courseId)?.room ?? rooms.at(-1);
+}
 
 export const isRoomOpen = (roomId) => isOpen(levelsIn(roomId)[0]);

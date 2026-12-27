@@ -1,6 +1,6 @@
 # Hollow Rose
 
-A spooky level game that teaches Python, JavaScript and HTML/CSS from zero, in the browser.
+A spooky level game that teaches coding and the basics of trading from zero, in the browser.
 
 **[Play the game](https://hasini2427.github.io/hollow-rose/)**
 
@@ -8,21 +8,33 @@ In 1987, Odette Vale vanished from an old mansion called Hollow Rose. Finish a l
 
 ![Title screen with a porcelain doll in candlelight](docs/screenshots/title.png)
 
+## Two sections
+
+| Door | What it teaches | Levels |
+|---|---|---|
+| **The House** | Python, JavaScript, HTML and CSS | 30 in 6 rooms |
+| **The Vault** | Shares, orders, candlestick charts, risk, stop losses and spotting scams | 15 in 3 rooms |
+
+The Vault is for learning only. It uses pretend coins and random prices, and it is not financial advice.
+
+![Two doors: learn to code, or learn trading](docs/screenshots/doors.png)
+
 ## How to play
 
 1. **Play a level.** Theory levels explain one idea on short cards, then ask quick questions. Code levels ask you to write real code.
 2. **Win a star.**
 3. **Repair something** in the room, and choose your own wallpaper.
-4. The next level opens. After 30 levels, name the person who locked Odette away.
+4. The next level opens. At the end of the House, name the person who locked Odette away.
 
 There is always one big button that shows what to do next.
 
 ## Features
 
-- **30 levels in 6 rooms.** Two rooms each for Python, JavaScript, and HTML and CSS. Each room has three theory levels and two code levels.
+- **45 short levels.** Each coding room has three theory levels and two code levels. Each trading room has four theory levels and a practice market.
 - **Theory and practice together.** Choose an answer, fill a gap, put lines in order, or write the code yourself.
 - **Real code, really run.** Answers are tested by what the code does, so any correct solution works.
 - **Beginner-friendly errors.** Every message gives the line number and a plain explanation. Errors never cost a candle.
+- **A practice market.** Buy, sell or wait with pretend coins, then compare your result with simply holding. The last one makes you use a stop loss and keep each risk under 2%.
 - **Three candles.** A wrong answer blows one out, and when the last one goes, she jumps out. Jump scares can be turned off on the title screen, and the screen never flashes.
 - **Case Book.** It keeps your clues, the suspects' statements and all the theory, ready to revise.
 - **Original SVG art and generated music.** The music box is made with the Web Audio API and drifts out of tune as candles go out.
@@ -33,6 +45,7 @@ There is always one big button that shows what to do next.
 |---|---|
 | ![The nursery with the level path below it](docs/screenshots/house.png) | ![A finished room](docs/screenshots/room-finished.png) |
 | ![A theory card](docs/screenshots/theory.png) | ![A question](docs/screenshots/question.png) |
+| ![A lesson about candlesticks](docs/screenshots/candlestick.png) | ![The practice market](docs/screenshots/market.png) |
 | ![A code level](docs/screenshots/puzzle.png) | ![A CSS level with a live preview](docs/screenshots/css-preview.png) |
 
 ![Three screens on a phone](docs/screenshots/phone.png)
@@ -45,7 +58,7 @@ The game has no build step and nothing to install. It uses JavaScript modules, s
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. An internet connection is needed for the fonts and the first Python level.
+Then open <http://localhost:8000>. An internet connection is needed for the fonts and the first Python level. If the page says the house did not load, press "Try again": this simple server sometimes drops a file.
 
 ## How the code runner works
 
@@ -80,9 +93,9 @@ js/
   progress.js     which levels are open, and what to do next
   state.js        progress, saved in localStorage
   audio.js        the music box
-  data/           levels, lessons, puzzles, repairs, rooms and story
-  screens/        title, house, lesson, puzzle, win, Case Book, accusation, ending
-  parts/          code editor, pop-ups and the jump scare
+  data/           sections, levels, lessons, puzzles, repairs, rooms and story
+  screens/        title, sections, house, lesson, puzzle, practice market, win, Case Book, accusation, ending
+  parts/          code editor, price chart, pop-ups and the jump scare
   runners/        runs and checks the player's code, and explains errors
   art/            SVG drawings
 docs/screenshots/

@@ -24,7 +24,7 @@ export function titleScreen(app) {
     <div class="title-candle title-candle-right">${art("candle")}</div>
     <div class="title-text">
       <h1>Hollow Rose</h1>
-      <p class="title-lead">A girl vanished in 1987. Learn to code, one level at a time, and bring her house back to life.</p>
+      <p class="title-lead">A girl vanished in 1987. Learn code and trading, one level at a time, and bring her house back to life.</p>
       ${progress}
       <div class="title-buttons">
         <button class="button" data-sound="on">${state.started ? "Continue" : "Enter"} with music</button>
@@ -40,7 +40,7 @@ export function titleScreen(app) {
       state.sound = button.dataset.sound === "on";
       setSound(state.sound);
       save();
-      if (state.started) showScreen("house");
+      if (state.started) showScreen("sections");
       else showLetter();
     });
   });
@@ -69,7 +69,7 @@ function showLetter() {
     state.started = true;
     save();
     dialog.close();
-    showScreen("house");
+    showScreen("sections");
   });
 }
 
